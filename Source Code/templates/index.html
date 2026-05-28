@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SymptomCare AI | Diagnostic Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; scroll-behavior: smooth; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .dev-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <nav class="border-b border-slate-200 bg-white/80 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-slate-800">SymptomCare <span class="text-blue-600">AI</span></span>
+            </div>
+            <div class="flex gap-6 text-sm font-semibold text-slate-500">
+                <a href="#predictor" class="hover:text-blue-600 transition-colors">Predictor</a>
+                <a href="#history-section" class="hover:text-blue-600 transition-colors">History</a>
+                <a href="#developers" class="hover:text-blue-600 transition-colors">Creators</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="predictor" class="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-8">
+            <header>
+                <h1 class="text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">AI-Powered <br><span class="text-blue-600">Health Insights.</span></h1>
+                <p class="text-slate-500 mt-4 text-lg">Input your symptoms to receive a data-driven preliminary analysis.</p>
+            </header>
+
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-200 space-y-6">
+                <div class="relative">
+                    <label class="block text-sm font-bold text-slate-700 mb-3">Identify Symptoms</label>
+                    <input type="text" id="symSearch" placeholder="Search 480+ symptoms (e.g., headache)..." 
+                           class="w-full p-5 pl-12 bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                    <div id="results" class="absolute w-full bg-white border border-slate-200 mt-2 rounded-2xl shadow-2xl hidden z-50 max-h-60 overflow-y-auto custom-scrollbar"></div>
+                </div>
+
+                <div id="tagBox" class="flex flex-wrap gap-2 min-h-[80px] p-4 border-2 border-dashed border-slate-100 rounded-2xl">
+                    </div>
+
+                <button id="analyzeBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-2xl shadow-lg shadow-blue-100 flex items-center justify-center gap-3 transition-all active:scale-95">
+                    <span id="btnText">Run Diagnostic Analysis</span>
+                    <div id="loader" class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                </button>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div id="resultArea" class="hidden p-8 bg-slate-900 text-white rounded-[2rem] shadow-2xl animate-in zoom-in duration-300">
+                <h3 class="text-blue-400 text-xs font-black uppercase tracking-widest mb-4">AI Prediction</h3>
+                <h2 id="disease" class="text-3xl font-bold mb-2">--</h2>
+                <p id="conf" class="text-blue-300 font-bold text-lg mb-6">0% Confidence</p>
+                <div class="w-full bg-white/10 h-2 rounded-full mb-6 overflow-hidden">
+                    <div id="confidenceBar" class="h-full bg-blue-500 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                </div>
+                <p id="advice" class="text-slate-400 text-sm italic border-t border-white/10 pt-4"></p>
+            </div>
+
+            <div id="history-section" class="bg-white border border-slate-200 rounded-[2rem] p-6">
+                <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2 text-sm uppercase tracking-wider">
+                    <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Recent History
+                </h3>
+                <div id="historyList" class="space-y-3 max-h-64 overflow-y-auto custom-scrollbar">
+                    <p class="text-slate-400 text-xs text-center py-4">No recent searches</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="developers" class="bg-slate-900 py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">Meet the Creators</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto rounded-full"></div>
+                <p class="text-slate-400 mt-6 max-w-lg mx-auto italic">Engineering tomorrow's healthcare through data science.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="dev-card bg-white/5 border border-white/10 p-8 rounded-3xl text-center transition-all group">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl mx-auto mb-6 flex items-center justify-center text-xl font-bold text-white shadow-lg shadow-blue-900/50">UM</div>
+                    <h4 class="text-white font-bold text-lg">Utkarsh Mishra</h4>
+                    <p class="text-blue-400 text-xs font-bold uppercase tracking-widest mb-4"></p>
+                    <p class="text-slate-500 text-sm"></p>
+                </div>
+                <div class="dev-card bg-white/5 border border-white/10 p-8 rounded-3xl text-center transition-all group">
+                    <div class="w-16 h-16 bg-indigo-600 rounded-2xl mx-auto mb-6 flex items-center justify-center text-xl font-bold text-white shadow-lg shadow-indigo-900/50">TB</div>
+                    <h4 class="text-white font-bold text-lg">Tinkesh Barapatre</h4>
+                    <p class="text-indigo-400 text-xs font-bold uppercase tracking-widest mb-4"></p>
+                    <p class="text-slate-500 text-sm"></p>
+                </div>
+                <div class="dev-card bg-white/5 border border-white/10 p-8 rounded-3xl text-center transition-all group">
+                    <div class="w-16 h-16 bg-cyan-600 rounded-2xl mx-auto mb-6 flex items-center justify-center text-xl font-bold text-white shadow-lg shadow-cyan-900/50">UC</div>
+                    <h4 class="text-white font-bold text-lg">Utkarsh Choudhary</h4>
+                    <p class="text-cyan-400 text-xs font-bold uppercase tracking-widest mb-4"></p>
+                    <p class="text-slate-500 text-sm"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let allSymptoms = [];
+        const selected = new Set();
+        const searchInput = document.getElementById('symSearch');
+        const resultsDiv = document.getElementById('results');
+        const tagBox = document.getElementById('tagBox');
+        const historyList = document.getElementById('historyList');
+
+        window.onload = async () => {
+            const res = await fetch('/get_symptoms');
+            allSymptoms = await res.json();
+            loadHistory();
+            updateUI();
+        };
+
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            resultsDiv.innerHTML = '';
+            if (val.length < 1) { resultsDiv.classList.add('hidden'); return; }
+            const filtered = allSymptoms.filter(s => s.toLowerCase().includes(val)).slice(0, 8);
+            filtered.forEach(s => {
+                const item = document.createElement('div');
+                item.className = 'p-4 hover:bg-blue-50 cursor-pointer text-sm font-semibold border-b border-slate-50 last:border-0';
+                item.textContent = s;
+                item.onclick = () => { selected.add(s); updateUI(); searchInput.value = ''; resultsDiv.classList.add('hidden'); };
+                resultsDiv.appendChild(item);
+            });
+            resultsDiv.classList.remove('hidden');
+        });
+
+        function updateUI() {
+            tagBox.innerHTML = '';
+            if (selected.size === 0) tagBox.innerHTML = '<span class="text-slate-400 text-sm m-auto italic">Add symptoms to begin...</span>';
+            selected.forEach(s => {
+                const tag = document.createElement('div');
+                tag.className = 'bg-white border border-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm animate-in zoom-in';
+                tag.innerHTML = `${s} <span class="cursor-pointer text-slate-300 hover:text-red-500 transition-colors" onclick="removeS('${s}')">✕</span>`;
+                tagBox.appendChild(tag);
+            });
+        }
+
+        function removeS(s) { selected.delete(s); updateUI(); }
+
+        document.getElementById('analyzeBtn').onclick = async () => {
+            if (selected.size === 0) return alert("Select at least one symptom.");
+            
+            const btn = document.getElementById('analyzeBtn');
+            const loader = document.getElementById('loader');
+            const btnText = document.getElementById('btnText');
+            
+            btn.disabled = true; btnText.innerText = "Analyzing Symptoms..."; loader.classList.remove('hidden');
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ symptoms: Array.from(selected) })
+                });
+                const data = await response.json();
+
+                document.getElementById('disease').innerText = data.condition;
+                document.getElementById('conf').innerText = data.confidence + "% Confidence";
+                document.getElementById('confidenceBar').style.width = data.confidence + "%";
+                document.getElementById('advice').innerText = data.advice;
+                document.getElementById('resultArea').classList.remove('hidden');
+                
+                saveToHistory(data.condition, data.confidence);
+            } catch (err) {
+                alert("Server Error. Ensure your Flask app is running.");
+            } finally {
+                btn.disabled = false; btnText.innerText = "Run Diagnostic Analysis"; loader.classList.add('hidden');
+            }
+        };
+
+        function saveToHistory(disease, conf) {
+            let history = JSON.parse(localStorage.getItem('medHistory') || '[]');
+            history.unshift({ disease, conf, date: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
+            localStorage.setItem('medHistory', JSON.stringify(history.slice(0, 5)));
+            loadHistory();
+        }
+
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('medHistory') || '[]');
+            historyList.innerHTML = history.length ? '' : '<p class="text-slate-400 text-xs text-center py-4 italic">No recent searches</p>';
+            history.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'p-3 bg-slate-50 rounded-2xl border border-slate-100 flex justify-between items-center';
+                div.innerHTML = `<div><p class="font-bold text-slate-800 text-xs">${item.disease}</p><p class="text-[9px] text-slate-400 uppercase font-bold tracking-tighter">${item.date}</p></div><span class="text-blue-600 font-bold text-xs">${item.conf}%</span>`;
+                historyList.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
